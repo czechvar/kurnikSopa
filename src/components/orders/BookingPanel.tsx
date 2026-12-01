@@ -46,13 +46,13 @@ export async function BookingPanel({ payload, order, settings, locale, token }: 
   }
 
   return (
-    <section className="space-y-3 rounded-md border border-line bg-ground p-6 text-sm">
+    <section className="space-y-3 rounded-2xl border border-line bg-ground p-6 text-sm">
       <h2 className="text-lg font-semibold text-ink">{t('title')}</h2>
       <p>
         <span className="text-ink-muted">{t('batch')}: </span>
         <strong>{ctx.batch.label}</strong>
       </p>
-      {statusLine && <p className={ctx.needsConfirmation ? 'rounded bg-accent/25 px-3 py-2 font-semibold text-ink-deep' : ''}>{statusLine}</p>}
+      {statusLine && <p className={ctx.needsConfirmation ? 'rounded-xl bg-panel-butter px-4 py-3 font-semibold text-ink-deep' : ''}>{statusLine}</p>}
       {ctx.batch.note && <p className="whitespace-pre-line text-ink-muted">{ctx.batch.note}</p>}
 
       {ctx.canChange && ctx.batch.status === 'open' && (

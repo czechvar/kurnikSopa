@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server'
 import { resolveCart } from '@/lib/cart/getOrCreateCart'
 import { readGuestToken } from '@/lib/cart/guestToken.server'
 import { CheckoutForm, type PickupPointOption } from '@/components/checkout/CheckoutForm'
+import { PageHeader } from '@/components/ui/PageHeader'
 
 type Props = { params: Promise<{ locale: 'cs' | 'en' }> }
 
@@ -39,26 +40,29 @@ export default async function CheckoutPage({ params }: Props) {
   }))
 
   const t = await getTranslations({ locale, namespace: 'checkout' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="mb-6 text-3xl font-bold text-ink">{t('title')}</h1>
-      <CheckoutForm
-        cart={cart!}
-        user={
-          user
-            ? {
-                id: user.id,
-                email: user.email,
-                firstName: user.firstName ?? '',
-                lastName: user.lastName ?? '',
-                phone: user.phone ?? '',
-              }
-            : null
-        }
-        pickupPoints={pickupPoints}
-        locale={locale}
-      />
-    </div>
+    <>
+      <PageHeader compact title={t('title')} crumbs={[{ href: '/kosik', label: tNav('cart.cart') }]} />
+      <div className="mx-auto max-w-3xl px-5 py-12 md:px-6 md:py-16">
+        <CheckoutForm
+          cart={cart!}
+          user={
+            user
+              ? {
+                  id: user.id,
+                  email: user.email,
+                  firstName: user.firstName ?? '',
+                  lastName: user.lastName ?? '',
+                  phone: user.phone ?? '',
+                }
+              : null
+          }
+          pickupPoints={pickupPoints}
+          locale={locale}
+        />
+      </div>
+    </>
   )
 }

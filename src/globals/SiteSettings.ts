@@ -98,8 +98,8 @@ export const SiteSettings: GlobalConfig = {
           label: { cs: 'Hlavní fotka', en: 'Main photo' },
           admin: {
             description: {
-              cs: 'Velká fotka pod nadpisem úvodní stránky. Na počítači se ořízne do širokého pruhu — co má zůstat vidět, nastavíte bodem zájmu v detailu fotky (Obrázky). Bez fotky se ukáže kreslená krajina.',
-              en: 'Large photo under the homepage heading. Computers crop it into a wide band — set what must stay in view with the focal point on the photo (Media). Without a photo the drawn landscape shows.',
+              cs: 'Velká fotka pod nadpisem úvodní stránky a v záhlaví ostatních stránek. Ořízne se do širokého pruhu — co má zůstat vidět, nastavíte bodem zájmu v detailu fotky (Obrázky). Nejlepší je klidná krajina, přes fotku vede text. Bez fotky se ukáží kreslená pole.',
+              en: 'Large photo behind the homepage heading and the headers of other pages. It is cropped into a wide band — set what must stay in view with the focal point on the photo (Media). A calm landscape works best, as text runs over it. Without a photo drawn fields show.',
             },
           },
         },
@@ -112,8 +112,8 @@ export const SiteSettings: GlobalConfig = {
           label: { cs: 'Fotky v sekci „Co chováme a pěstujeme“', en: 'Photos in “What we raise and grow”' },
           admin: {
             description: {
-              cs: 'Řada fotek pod kartičkami zvířat, nejlépe 3 nebo 6. Pořadí změníte přetažením. Bez fotek se řada nezobrazí.',
-              en: 'A row of photos under the animal cards, ideally 3 or 6. Drag to reorder. Without photos the row is not shown.',
+              cs: 'První fotka je ve vejci vedle postupu objednání, ostatní tvoří fotogalerii. Pořadí změníte přetažením. Bez fotek se galerie nezobrazí a ve vejci je kresba.',
+              en: 'The first photo is the egg beside the ordering steps, the rest make the gallery. Drag to reorder. Without photos the gallery is hidden and the egg shows a drawing.',
             },
           },
         },

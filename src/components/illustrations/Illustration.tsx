@@ -4,7 +4,7 @@ import type { ReactElement } from 'react'
  * STAND-IN ARTWORK. These flat glyphs mark where the commissioned
  * illustrations go (brief: spec 2026-10-03 §4). Replacing a drawing means
  * replacing its entry in GLYPHS — nothing else changes. Main shapes use
- * currentColor (set it with a text-* class); accents are marigold.
+ * currentColor (set it with a text-* class); accents are yellow.
  */
 export type IllustrationName =
   | 'chicken'
@@ -69,7 +69,7 @@ const GLYPHS: Record<Exclude<IllustrationName, 'scene'>, ReactElement> = {
       <circle cx="38" cy="21" r="10" fill="currentColor" />
       <path d="M47 14c4-6 9-6 11-4-1 5-5 8-11 8z" fill="currentColor" />
       <path d="M8 30h48l-5 26H13z" fill="currentColor" />
-      <path d="M12 40h40M14 48h36" stroke="#FFFDFB" strokeWidth="2" opacity=".55" />
+      <path d="M12 40h40M14 48h36" stroke="#FFFFFF" strokeWidth="2" opacity=".55" />
     </>
   ),
   microgreens: (
@@ -87,7 +87,7 @@ function Scene() {
     <>
       <circle cx="690" cy="52" r="30" className={ACCENT} />
       <path d="M0 110 C150 60 300 70 450 100 S760 120 900 78 V150 H0z" className="fill-panel-sage" />
-      <path d="M0 128 C200 96 380 126 560 116 S800 100 900 118 V150 H0z" className="fill-panel-blush" />
+      <path d="M0 128 C200 96 380 126 560 116 S800 100 900 118 V150 H0z" className="fill-leaf" />
       <g fill="currentColor">
         <path d="M196 86h66v32h-66z" />
         <path d="M190 88l39-22 39 22z" />

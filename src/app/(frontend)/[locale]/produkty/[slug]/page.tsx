@@ -11,10 +11,12 @@ import { telHref, whatsappHref } from '@/lib/contact'
 import { availabilityOf } from '@/lib/products/availability'
 import { findBookableBatches, remainingUnits } from '@/lib/batches/queries'
 import { formatDay } from '@/lib/orders/orderEmails'
-import { Link } from '@/lib/i18n/routing'
 import { AddToCartButton } from '@/components/cart/AddToCartButton'
 import { BatchBookingForm, type BatchOption } from '@/components/products/BatchBookingForm'
 import { buttonClass } from '@/components/ui/button'
+import { Burst } from '@/components/ui/Doodles'
+import { HowToOrder } from '@/components/ui/HowToOrder'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { Illustration } from '@/components/illustrations/Illustration'
 import { illustrationForCategory } from '@/components/illustrations/category-map'
 import type { PickupPoint } from '@/payload-types'
@@ -78,117 +80,116 @@ export default async function ProductDetailPage({ params }: Props) {
   const estimatePerPiece = isBatchProduct && product.averageWeight ? Math.round(product.averageWeight * product.price) : null
 
   return (
-    <div className="px-5 py-10 md:py-14">
-      <div className="mx-auto max-w-5xl">
-        <Link href="/produkty" className="mb-6 inline-block text-sm font-semibold text-ink-muted hover:text-ink hover:underline">
-          &larr; {t('backToList')}
-        </Link>
-
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
-          <div className="relative aspect-square overflow-hidden rounded-md bg-panel-blush">
-            {imageUrl ? (
-              <Image
-                src={imageUrl}
-                alt={firstImage?.alt || product.name}
-                fill
-                priority
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-                style={{ objectPosition: focalPosition(firstImage) }}
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center">
-                <Illustration name={illustrationForCategory(category?.slug)} className="h-40 w-40 text-ink" />
-              </div>
-            )}
-          </div>
-
-          <div>
-            {category && (
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">{category.name}</p>
-            )}
-            <h1 className="mt-1 text-4xl leading-tight text-ink">{product.name}</h1>
-
-            <p className="mt-4 text-3xl font-bold text-ink-deep">
-              {formatPrice(product.price)}
-              {unit && <span className="text-lg font-normal text-ink-muted"> / {unit}</span>}
-            </p>
-            {estimatePerPiece !== null && product.averageWeight && (
-              <p className="mt-1 text-sm text-ink-muted">
-                {t('estimatePerPiece', { amount: formatPrice(estimatePerPiece), weight: String(product.averageWeight).replace('.', locale === 'cs' ? ',' : '.') })}
-                {product.weightRange && <> · {t('weightRange', { range: product.weightRange })}</>}
-              </p>
-            )}
-
-            {product.seasonal && (
-              <div className="mt-5 rounded border border-accent bg-accent/25 p-3 text-sm text-ink-deep">
-                <span className="font-semibold">{t('seasonalNotice')}</span>
-                {product.availableFrom && product.availableTo && (
-                  <> — {t('availability', { from: month(product.availableFrom), to: month(product.availableTo) })}</>
+    <>
+      <PageHeader eyebrow={category?.name} title={product.name} crumbs={[{ href: '/produkty', label: t('title') }]} />
+      <div className="px-5 py-12 md:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
+            <div className="relative self-start">
+              <Burst className="absolute -left-4 -top-14 hidden h-20 w-20 -rotate-[35deg] text-leaf md:block" />
+              <div className="relative aspect-square overflow-hidden rounded-2xl rounded-bl-[8rem] bg-panel-butter md:rounded-bl-[11rem]">
+                {imageUrl ? (
+                  <Image
+                    src={imageUrl}
+                    alt={firstImage?.alt || product.name}
+                    fill
+                    priority
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover"
+                    style={{ objectPosition: focalPosition(firstImage) }}
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center">
+                    <Illustration name={illustrationForCategory(category?.slug)} className="h-40 w-40 text-ink" />
+                  </div>
                 )}
               </div>
-            )}
+            </div>
 
-            {product.minimumOrder && product.minimumOrder > 1 && (
-              <p className="mt-4 text-sm text-ink-muted">{t('minimumOrder', { count: product.minimumOrder })}</p>
-            )}
-
-            <div className="mt-6">
-              {isBatchProduct ? (
-                <BatchBookingForm
-                  product={{
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    averageWeight: product.averageWeight ?? null,
-                    weightRange: product.weightRange ?? null,
-                    minimumOrder: product.minimumOrder ?? 1,
-                  }}
-                  batches={batchOptions}
-                  user={viewer}
-                  locale={locale}
-                />
-              ) : availability.available ? (
-                <AddToCartButton
-                  productId={product.id}
-                  productName={product.name}
-                  minimumOrder={product.minimumOrder ?? 1}
-                />
-              ) : (
-                <p role="status" className="rounded border border-line bg-ground-sunken p-3 text-sm font-semibold text-ink">
-                  {t(availability.reason)}
+            <div>
+              {product.shortDescription && (
+                <p className="mb-6 text-xl leading-relaxed text-ink-muted">{product.shortDescription}</p>
+              )}
+              <p className="font-heading text-4xl font-bold text-ink">
+                {formatPrice(product.price)}
+                {unit && <span className="font-sans text-lg font-normal text-ink-muted"> / {unit}</span>}
+              </p>
+              {estimatePerPiece !== null && product.averageWeight && (
+                <p className="mt-1 text-sm text-ink-muted">
+                  {t('estimatePerPiece', { amount: formatPrice(estimatePerPiece), weight: String(product.averageWeight).replace('.', locale === 'cs' ? ',' : '.') })}
+                  {product.weightRange && <> · {t('weightRange', { range: product.weightRange })}</>}
                 </p>
               )}
-            </div>
 
-            {(phone || whatsapp) && (
-              <div className="mt-4 flex flex-wrap gap-3">
-                {phone && (
-                  <a href={telHref(phone)} className={buttonClass('outline')}>
-                    {t('orderByPhone', { phone: formatPhone(phone) })}
-                  </a>
-                )}
-                {whatsapp && (
-                  <a href={whatsappHref(whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>
-                    {tEvents('whatsapp')}
-                  </a>
+              {product.seasonal && (
+                <div className="mt-5 rounded-2xl border-l-[6px] border-accent bg-panel-butter p-4 text-sm text-ink-deep">
+                  <span className="font-semibold">{t('seasonalNotice')}</span>
+                  {product.availableFrom && product.availableTo && (
+                    <> — {t('availability', { from: month(product.availableFrom), to: month(product.availableTo) })}</>
+                  )}
+                </div>
+              )}
+
+              {product.minimumOrder && product.minimumOrder > 1 && (
+                <p className="mt-4 text-sm text-ink-muted">{t('minimumOrder', { count: product.minimumOrder })}</p>
+              )}
+
+              <div className="mt-6">
+                {isBatchProduct ? (
+                  <BatchBookingForm
+                    product={{
+                      id: product.id,
+                      name: product.name,
+                      price: product.price,
+                      averageWeight: product.averageWeight ?? null,
+                      weightRange: product.weightRange ?? null,
+                      minimumOrder: product.minimumOrder ?? 1,
+                    }}
+                    batches={batchOptions}
+                    user={viewer}
+                    locale={locale}
+                  />
+                ) : availability.available ? (
+                  <AddToCartButton
+                    productId={product.id}
+                    productName={product.name}
+                    minimumOrder={product.minimumOrder ?? 1}
+                  />
+                ) : (
+                  <p role="status" className="rounded-2xl bg-ground-sunken p-4 font-semibold text-ink">
+                    {t(availability.reason)}
+                  </p>
                 )}
               </div>
-            )}
 
-            {product.shortDescription && <p className="mt-6 leading-relaxed text-ink">{product.shortDescription}</p>}
-          </div>
-        </div>
-
-        {product.description && (
-          <section className="mt-14 border-t border-line pt-10">
-            <h2 className="mb-4 text-2xl text-ink">{t('description')}</h2>
-            <div className="prose prose-lg max-w-[65ch]">
-              <RichText data={product.description} />
+              {(phone || whatsapp) && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {phone && (
+                    <a href={telHref(phone)} className={buttonClass('outline')}>
+                      {t('orderByPhone', { phone: formatPhone(phone) })}
+                    </a>
+                  )}
+                  {whatsapp && (
+                    <a href={whatsappHref(whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>
+                      {tEvents('whatsapp')}
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
-          </section>
-        )}
+          </div>
+
+          {product.description && (
+            <section className="mt-16 border-t border-line pt-12">
+              <h2 className="mb-5 text-3xl text-ink">{t('description')}</h2>
+              <div className="prose prose-lg max-w-[65ch]">
+                <RichText data={product.description} />
+              </div>
+            </section>
+          )}
+        </div>
       </div>
-    </div>
+      <HowToOrder />
+    </>
   )
 }

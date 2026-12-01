@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { PageHeader } from '@/components/ui/PageHeader'
 
 type Props = {
   params: Promise<{ locale: 'cs' | 'en' }>
@@ -19,9 +20,9 @@ export default async function ObchodniPodminkyPage({ params }: Props) {
   if (locale === 'en') {
     const tEn = await getTranslations({ locale, namespace: 'obchodniPodminky' })
     return (
-      <div className="py-12 px-6">
-        <div className="max-w-3xl mx-auto prose prose-lg max-w-none">
-          <h1 className="font-heading text-4xl mb-8">{tEn('pageTitle')}</h1>
+      <div>
+        <PageHeader compact title={tEn('pageTitle')} />
+        <div className="prose prose-lg mx-auto max-w-3xl px-5 py-12 md:py-16">
           <p>{tEn('czechAuthoritativeNotice')}</p>
           <p>
             <a href="/cs/obchodni-podminky" className="underline">
@@ -36,9 +37,9 @@ export default async function ObchodniPodminkyPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'obchodniPodminky' })
 
   return (
-    <div className="py-12 px-6">
-      <div className="max-w-3xl mx-auto prose prose-lg max-w-none">
-        <h1 className="font-heading text-4xl mb-8">{t('pageTitle')}</h1>
+    <div>
+      <PageHeader compact title={t('pageTitle')} />
+      <div className="prose prose-lg mx-auto max-w-3xl px-5 py-12 md:py-16">
 
         <h2>{t('section1Title')}</h2>
         <p>1.1. {t('section1_1')}</p>

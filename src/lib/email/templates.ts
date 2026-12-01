@@ -23,13 +23,13 @@ const t = {
   },
 } as const
 
-const BRAND = '#285A5B'
+const BRAND = '#1E4616'
 
 function wrap(locale: Locale, body: string): string {
   const tagline = locale === 'en' ? 'Regenerative farm' : 'Regenerativní farma'
   return `<!DOCTYPE html>
 <html lang="${locale}">
-<body style="margin:0;padding:0;background:#f6f3eb;font-family:system-ui,-apple-system,sans-serif;color:#1f2937;">
+<body style="margin:0;padding:0;background:#f6f7f3;font-family:system-ui,-apple-system,sans-serif;color:#1f2937;">
   <div style="max-width:560px;margin:0 auto;padding:32px 24px;">
     <div style="background:#ffffff;border-radius:12px;padding:32px;">
       <div style="font-weight:800;font-size:20px;color:${BRAND};margin-bottom:24px;">Kurník Šopa</div>

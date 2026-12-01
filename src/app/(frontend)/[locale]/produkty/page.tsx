@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import { getPayload } from '@/lib/payload'
 import { Link } from '@/lib/i18n/routing'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { HowToOrder } from '@/components/ui/HowToOrder'
 import { ProductCard } from '@/components/products/ProductCard'
 
 type Props = {
@@ -40,14 +41,14 @@ export default async function ProductsPage({ params, searchParams }: Props) {
   // Filtering is a plain link with ?kategorie=, so it works without JavaScript
   // and a filtered list can be shared.
   const chip = (current: boolean) =>
-    'rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition-colors ' +
+    'rounded-full border-2 px-5 py-1.5 font-heading text-sm font-bold transition-colors ' +
     (current ? 'border-ink bg-ink text-ground' : 'border-ink text-ink hover:bg-ground-sunken')
 
   return (
     <>
       <PageHeader eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
-      <div className="px-5 py-10 md:py-14">
-        <nav aria-label={t('filterLabel')} className="mx-auto mb-10 flex max-w-5xl flex-wrap justify-center gap-2">
+      <div className="px-5 pb-20 pt-10 md:px-6 md:pb-28 md:pt-14">
+        <nav aria-label={t('filterLabel')} className="mx-auto mb-12 flex max-w-5xl flex-wrap justify-center gap-2">
           <Link href="/produkty" aria-current={active ? undefined : 'page'} className={chip(!active)}>
             {t('filterAll')}
           </Link>
@@ -66,13 +67,14 @@ export default async function ProductsPage({ params, searchParams }: Props) {
         {products.docs.length === 0 ? (
           <p className="text-center text-ink-muted">{t('empty')}</p>
         ) : (
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {products.docs.map((product, i) => (
               <ProductCard key={product.id} product={product} index={i} />
             ))}
           </div>
         )}
       </div>
+      <HowToOrder />
     </>
   )
 }

@@ -4,6 +4,8 @@ import { Link } from '@/lib/i18n/routing'
 import { getSiteSettings } from '@/lib/site-settings'
 import { formatPhone } from '@/lib/utils'
 import { FooterCookiesLink } from './FooterCookiesLink'
+import { Illustration } from '@/components/illustrations/Illustration'
+import { Wave } from '@/components/ui/Wave'
 import { Logo } from './Logo'
 
 export async function FooterComponent({ authActions }: { authActions?: ReactNode }) {
@@ -24,14 +26,16 @@ export async function FooterComponent({ authActions }: { authActions?: ReactNode
   const whatsapp = settings.contact?.whatsapp?.replace(/\s+/g, '').replace(/^\+?420/, '')
   const email = settings.contact?.email
   const address = settings.address
-  const link = 'hover:text-ground hover:underline underline-offset-4'
+  const link = 'hover:text-ink hover:underline underline-offset-4'
+  const legal = 'underline underline-offset-4 hover:text-accent'
 
   return (
-    <footer className="on-dark mt-auto bg-ink-deep text-panel-sage">
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-6">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative mt-auto bg-ground-sunken text-ink-muted">
+      <Wave edge="top" />
+      <div className="px-5 pb-6 pt-16 md:px-6 md:pt-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Logo className="h-14 w-auto text-ground" />
+            <Logo className="h-14 w-auto text-ink" />
             <p className="mt-4 text-sm leading-relaxed">{tCommon('tagline')}</p>
             {address && (
               <p className="mt-2 text-sm leading-relaxed">
@@ -42,7 +46,7 @@ export async function FooterComponent({ authActions }: { authActions?: ReactNode
           </div>
 
           <div>
-            <h2 className="mb-3 font-heading text-base text-ground">{t('contactHeading')}</h2>
+            <h2 className="mb-3 font-heading text-base text-ink">{t('contactHeading')}</h2>
             <ul className="space-y-1.5 text-sm">
               {phone && (
                 <li><a href={`tel:+420${phoneDigits}`} className={link}>{formatPhone(phone)}</a></li>
@@ -61,7 +65,7 @@ export async function FooterComponent({ authActions }: { authActions?: ReactNode
           </div>
 
           <div>
-            <h2 className="mb-3 font-heading text-base text-ground">{t('shopHeading')}</h2>
+            <h2 className="mb-3 font-heading text-base text-ink">{t('shopHeading')}</h2>
             <ul className="space-y-1.5 text-sm">
               <li><Link href="/produkty" className={link}>{tNav('products')}</Link></li>
               <li><Link href="/akce" className={link}>{tNav('events')}</Link></li>
@@ -71,17 +75,19 @@ export async function FooterComponent({ authActions }: { authActions?: ReactNode
           </div>
 
           <div className="text-sm">
-            <h2 className="mb-3 font-heading text-base text-ground">{t('accountHeading')}</h2>
+            <h2 className="mb-3 font-heading text-base text-ink">{t('accountHeading')}</h2>
             {authActions}
           </div>
         </div>
-
-        <div className="mt-10 flex flex-col gap-4 border-t border-ground/20 pt-6 text-xs md:flex-row md:items-center md:justify-between">
+      </div>
+      <Illustration name="scene" className="block h-24 w-full text-ink md:h-32" />
+      <div className="on-dark bg-ink px-5 text-panel-sage md:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 py-5 text-xs md:flex-row md:items-center md:justify-between">
           <p>{t('copyright', { year: currentYear })}</p>
           <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a href={termsHref} className="underline underline-offset-4 hover:text-ground">{t('terms')}</a>
-            <a href={privacyHref} className="underline underline-offset-4 hover:text-ground">{t('privacy')}</a>
-            <a href={cookiesHref} className="underline underline-offset-4 hover:text-ground">{t('cookies')}</a>
+            <a href={termsHref} className={legal}>{t('terms')}</a>
+            <a href={privacyHref} className={legal}>{t('privacy')}</a>
+            <a href={cookiesHref} className={legal}>{t('cookies')}</a>
             <FooterCookiesLink />
           </nav>
         </div>

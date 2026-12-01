@@ -67,7 +67,7 @@ export function BookingActions({ orderNumber, token, pickupDays, currentPickupDa
     })
   }
 
-  const input = 'rounded border border-line bg-ground px-3 py-2 text-ink focus:border-ink focus:outline-none'
+  const input = 'rounded-xl border border-ink/60 bg-ground px-4 py-2.5 text-ink focus:border-ink focus:outline-none'
 
   return (
     <div className="space-y-4 border-t border-line pt-4">
@@ -76,7 +76,7 @@ export function BookingActions({ orderNumber, token, pickupDays, currentPickupDa
           <fieldset className="space-y-2">
             <legend className="mb-1 block text-sm font-medium">{t('pickupDay')}</legend>
             {pickupDays.map(d => (
-              <label key={d.index} className={`flex cursor-pointer items-center gap-3 rounded border p-3 ${dayIndex === d.index ? 'border-ink bg-ground-sunken' : 'border-line'}`}>
+              <label key={d.index} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${dayIndex === d.index ? 'border-ink bg-ground-sunken' : 'border-line'}`}>
                 <input type="radio" name="pickupDay" checked={dayIndex === d.index} onChange={() => setDayIndex(d.index)} />
                 <span>{d.label}</span>
               </label>

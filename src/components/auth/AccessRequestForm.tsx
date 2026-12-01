@@ -87,7 +87,7 @@ export function AccessRequestForm() {
 
   const labelClass = 'mb-1 block text-sm font-medium'
   const inputCls = (name: FieldName) =>
-    `w-full rounded border bg-ground px-3 py-2 text-ink focus:outline-none ${fieldErrors[name] ? 'border-red-600' : 'border-line focus:border-ink'}`
+    `w-full rounded-xl border bg-ground px-4 py-2.5 text-ink focus:outline-none ${fieldErrors[name] ? 'border-red-600' : 'border-ink/60 focus:border-ink'}`
 
   function FieldError({ name }: { name: FieldName }) {
     const k = fieldErrors[name]
@@ -100,7 +100,7 @@ export function AccessRequestForm() {
       <p className="text-ink-muted">{t('intro')}</p>
 
       {generalErrorKey && (
-        <div role="alert" className="rounded bg-red-50 px-4 py-3 text-red-800">
+        <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-800">
           {tErr(generalErrorKey as 'generic')}
         </div>
       )}

@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { getSiteSettings } from '@/lib/site-settings'
 import { formatPhone } from '@/lib/utils'
+import { PageHeader } from '@/components/ui/PageHeader'
 
 type Props = {
   params: Promise<{ locale: 'cs' | 'en' }>
@@ -21,9 +22,9 @@ export default async function OchranaOsobnichUdajuPage({ params }: Props) {
 
   if (locale === 'en') {
     return (
-      <div className="py-12 px-6">
-        <div className="max-w-3xl mx-auto prose prose-lg max-w-none">
-          <h1 className="font-heading text-4xl mb-8">{t('pageTitle')}</h1>
+      <div>
+        <PageHeader compact title={t('pageTitle')} />
+        <div className="prose prose-lg mx-auto max-w-3xl px-5 py-12 md:py-16">
           <p>{t('czechAuthoritativeNotice')}</p>
           <p>
             <a href="/cs/ochrana-osobnich-udaju" className="underline">
@@ -57,9 +58,9 @@ export default async function OchranaOsobnichUdajuPage({ params }: Props) {
   const phone = settings.contact?.phone ? formatPhone(settings.contact.phone) : ''
 
   return (
-    <div className="py-12 px-6">
-      <div className="max-w-3xl mx-auto prose prose-lg max-w-none">
-        <h1 className="font-heading text-4xl mb-8">{t('pageTitle')}</h1>
+    <div>
+      <PageHeader compact title={t('pageTitle')} />
+      <div className="prose prose-lg mx-auto max-w-3xl px-5 py-12 md:py-16">
 
         <p>{t('intro')}</p>
 

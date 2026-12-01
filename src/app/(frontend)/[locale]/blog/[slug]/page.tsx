@@ -5,13 +5,13 @@ import { getTranslations } from 'next-intl/server'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 import { getPayload } from '@/lib/payload'
-import { getMediaUrl } from '@/lib/media'
-import { Link } from '@/lib/i18n/routing'
+import { focalPosition, getMediaUrl } from '@/lib/media'
 import { SITE_URL, absoluteUrl } from '@/lib/site'
 import { findPostBySlug } from '@/lib/posts/find-post'
 import { hasPreviewSession } from '@/lib/posts/preview'
 import { publicationStatus } from '@/lib/posts/publication-status'
 import { PreviewBanner } from '@/components/blog/PreviewBanner'
+import { PageHeader } from '@/components/ui/PageHeader'
 
 // Scheduled posts become visible when their date passes.
 export const revalidate = 300
@@ -135,13 +135,18 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   return (
-    <article className="px-5 py-10 md:py-14">
+    <article>
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto max-w-[65ch]">
+      <PageHeader
+        eyebrow={categories.map((cat) => cat.name).join(' · ') || undefined}
+        title={post.title}
+        crumbs={[{ href: '/blog', label: t('title') }]}
+      />
+      <div className="mx-auto max-w-[calc(65ch+2.5rem)] px-5 py-12 md:py-16">
         {draft && (
           <PreviewBanner
             status={publicationStatus(post)}
@@ -149,28 +154,6 @@ export default async function BlogPostPage({ params }: Props) {
             locale={locale}
           />
         )}
-        <Link
-          href="/blog"
-          className="mb-6 inline-block text-sm font-semibold text-ink-muted hover:text-ink hover:underline"
-        >
-          &larr; {t('backToList')}
-        </Link>
-
-        {categories.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-3">
-            {categories.map((cat) => (
-              <span
-                key={cat.id}
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted"
-              >
-                {cat.name}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <h1 className="mb-4 text-4xl leading-tight text-ink md:text-5xl">{post.title}</h1>
-
         <div className="flex items-center gap-3 text-sm text-ink-muted mb-8">
           {author && (
             <div className="flex items-center gap-2">
@@ -196,7 +179,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {coverUrl && (
-          <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-md bg-panel-sage">
+          <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl bg-panel-sage">
             <Image
               src={coverUrl}
               alt={cover?.alt || post.title}
@@ -204,6 +187,7 @@ export default async function BlogPostPage({ params }: Props) {
               priority
               sizes="(min-width: 768px) 65ch, 100vw"
               className="object-cover"
+              style={{ objectPosition: focalPosition(cover) }}
             />
           </div>
         )}

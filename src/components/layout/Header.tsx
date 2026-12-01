@@ -27,8 +27,8 @@ export async function Header({ userMenu }: Props) {
   ]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ground/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3 md:px-6">
+    <header className="sticky top-0 z-40 bg-ground/95 px-5 backdrop-blur md:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 py-3">
         <Link href="/" className="shrink-0 text-ink" aria-label={t('home')}>
           <Logo className="h-10 w-auto md:h-11" title="" />
         </Link>
@@ -50,7 +50,7 @@ export async function Header({ userMenu }: Props) {
               <>
                 <LocaleSwitcher />
                 {/* Signed-out visitors are redirected from /ucet to the login page. */}
-                <Link href="/ucet" className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4">
+                <Link href="/ucet" className="font-semibold text-ink underline decoration-leaf decoration-2 underline-offset-4">
                   {t('auth.account')}
                 </Link>
               </>

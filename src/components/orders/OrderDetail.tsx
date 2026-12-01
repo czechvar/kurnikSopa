@@ -61,16 +61,16 @@ export async function OrderDetail({ order, settings, locale }: Props) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-md border border-line bg-ground p-6">
+      <section className="rounded-2xl border border-line bg-ground p-5 sm:p-6">
         <h2 className="mb-3 text-lg font-semibold text-ink">{t('itemsTitle')}</h2>
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-ink-muted">
-              <th className="pb-2 font-medium">{t('itemsTitle')}</th>
-              <th className="pb-2 text-right font-medium">{t('qty')}</th>
-              <th className="pb-2 text-right font-medium">{t('unitPrice')}</th>
-              {hasActuals && <th className="pb-2 text-right font-medium">{t('actualWeight')}</th>}
-              <th className="pb-2 text-right font-medium">{isBooking ? t('estimate') : t('lineTotal')}</th>
+              <th className="pb-2 align-bottom font-medium">{t('itemsTitle')}</th>
+              <th className="pb-2 pl-3 text-right align-bottom font-medium">{t('qty')}</th>
+              <th className="pb-2 pl-3 text-right align-bottom font-medium">{t('unitPrice')}</th>
+              {hasActuals && <th className="pb-2 pl-3 text-right align-bottom font-medium">{t('actualWeight')}</th>}
+              <th className="pb-2 pl-3 text-right align-bottom font-medium">{isBooking ? t('estimate') : t('lineTotal')}</th>
             </tr>
           </thead>
           <tbody>
@@ -86,25 +86,25 @@ export async function OrderDetail({ order, settings, locale }: Props) {
                     {name}
                     {unit && <span className="text-ink-muted"> ({unit})</span>}
                   </td>
-                  <td className="py-2 text-right">{it.quantity}×</td>
-                  <td className="py-2 text-right">{formatCzk(unitPrice)}{isBooking && unit ? <span className="text-ink-muted">/{unit}</span> : null}</td>
-                  {hasActuals && <td className="py-2 text-right">{typeof it.actualWeight === 'number' ? `${it.actualWeight.toLocaleString(locale === 'en' ? 'en-GB' : 'cs-CZ')} kg` : '—'}</td>}
-                  <td className="py-2 text-right font-semibold">{formatCzk(lineTotal)}</td>
+                  <td className="py-2 pl-3 text-right">{it.quantity}×</td>
+                  <td className="py-2 pl-3 text-right">{formatCzk(unitPrice)}{isBooking && unit ? <span className="text-ink-muted">/{unit}</span> : null}</td>
+                  {hasActuals && <td className="py-2 pl-3 text-right">{typeof it.actualWeight === 'number' ? `${it.actualWeight.toLocaleString(locale === 'en' ? 'en-GB' : 'cs-CZ')} kg` : '—'}</td>}
+                  <td className="whitespace-nowrap py-2 pl-3 text-right font-semibold">{formatCzk(lineTotal)}</td>
                 </tr>
               )
             })}
           </tbody>
           <tfoot>
             <tr className="border-t border-line">
-              <td colSpan={hasActuals ? 4 : 3} className="pt-3 text-right font-bold">{isBooking && typeof order.finalAmount !== 'number' ? t('estimate') : t('total')}</td>
-              <td className="pt-3 text-right font-bold">{formatCzk(amountDue)}</td>
+              <td colSpan={hasActuals ? 4 : 3} className="pt-3 pl-3 text-right font-bold">{isBooking && typeof order.finalAmount !== 'number' ? t('estimate') : t('total')}</td>
+              <td className="pt-3 pl-3 text-right font-bold">{formatCzk(amountDue)}</td>
             </tr>
           </tfoot>
         </table>
         {isBooking && typeof order.finalAmount !== 'number' && <p className="mt-3 text-sm text-ink-muted">{t('estimateNote')}</p>}
       </section>
 
-      <section className="space-y-2 rounded-md border border-line bg-ground p-6 text-sm">
+      <section className="space-y-2 rounded-2xl border border-line bg-ground p-5 text-sm sm:p-6">
         <h2 className="mb-3 text-lg font-semibold text-ink">{t('pickupTitle')}</h2>
         {isHistoricDelivery ? (
           <p>
@@ -134,7 +134,7 @@ export async function OrderDetail({ order, settings, locale }: Props) {
         )}
       </section>
 
-      <section className="rounded-md border border-line bg-ground p-6">
+      <section className="rounded-2xl border border-line bg-ground p-5 sm:p-6">
         <h2 className="mb-3 text-lg font-semibold text-ink">{t('paymentTitle')}</h2>
         <p className="text-sm">{order.paymentStatus === 'paid' ? t('paymentPaid') : isBooking && typeof order.finalAmount !== 'number' ? t('paymentCashByWeight', { amount: formatCzk(amountDue) }) : t('paymentCash', { amount: formatCzk(amountDue) })}</p>
       </section>
