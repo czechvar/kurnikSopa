@@ -43,4 +43,8 @@ describe('focalPosition', () => {
   it('centres a photo with no focal point', () => {
     expect(focalPosition({ focalX: null, focalY: undefined })).toBe('50% 50%')
   })
+
+  it.each([null, undefined])('centres when there is no photo (%s)', (value) => {
+    expect(focalPosition(value)).toBe('50% 50%')
+  })
 })

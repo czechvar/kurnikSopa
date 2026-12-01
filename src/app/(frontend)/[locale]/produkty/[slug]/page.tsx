@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { getPayload } from '@/lib/payload'
-import { getMediaUrl } from '@/lib/media'
+import { focalPosition, getMediaUrl } from '@/lib/media'
 import { getSiteSettings } from '@/lib/site-settings'
 import { formatPhone, formatPrice } from '@/lib/utils'
 import { telHref, whatsappHref } from '@/lib/contact'
@@ -94,6 +94,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 priority
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover"
+                style={{ objectPosition: focalPosition(firstImage) }}
               />
             ) : (
               <div className="flex h-full items-center justify-center">

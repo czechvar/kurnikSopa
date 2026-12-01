@@ -38,6 +38,8 @@ export function populatedMediaList<T extends Media>(
 }
 
 /** CSS object-position that keeps the focal point chosen in the admin in frame. */
-export function focalPosition(media: { focalX?: number | null; focalY?: number | null }): string {
-  return `${media.focalX ?? 50}% ${media.focalY ?? 50}%`
+export function focalPosition(
+  media: { focalX?: number | null; focalY?: number | null } | null | undefined,
+): string {
+  return `${media?.focalX ?? 50}% ${media?.focalY ?? 50}%`
 }
