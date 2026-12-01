@@ -80,8 +80,8 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      {/* 1 · Hero */}
-      <section className="px-5 pt-12 text-center md:pt-16">
+      {/* 1 · Hero — the drawn landscape stands on the panels below; a photo needs room under it */}
+      <section className={`px-5 pt-12 text-center md:pt-16 ${heroPhoto ? 'pb-12 md:pb-16' : ''}`}>
         <SectionHeading as="h1" eyebrow={t('hero.eyebrow')} title={t('hero.title')} ruled />
         <p className="mx-auto mt-4 max-w-xl text-lg text-ink-muted">{t('hero.subtitle')}</p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
