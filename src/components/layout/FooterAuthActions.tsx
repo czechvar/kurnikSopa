@@ -10,7 +10,7 @@ export async function FooterAuthActions() {
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers: await headers() })
   const t = await getTranslations('nav.auth')
-  const link = 'hover:text-ground hover:underline underline-offset-4'
+  const link = 'hover:text-ink hover:underline underline-offset-4'
 
   return (
     <ul className="space-y-1.5">
@@ -25,7 +25,7 @@ export async function FooterAuthActions() {
           <li><Link href="/registrace" className={link}>{t('register')}</Link></li>
         </>
       )}
-      <li className="pt-1"><LocaleSwitcher className="text-panel-sage hover:text-ground" /></li>
+      <li className="pt-1"><LocaleSwitcher className="text-ink" /></li>
     </ul>
   )
 }

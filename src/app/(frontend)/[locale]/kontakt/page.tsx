@@ -3,24 +3,28 @@ import { getTranslations } from 'next-intl/server'
 import { getPayload } from '@/lib/payload'
 import { formatPhone } from '@/lib/utils'
 import { telHref, whatsappHref } from '@/lib/contact'
+import { ContactIcon, type ContactIconName } from '@/components/ui/ContactIcon'
 import { PageHeader } from '@/components/ui/PageHeader'
 
 type Props = {
   params: Promise<{ locale: 'cs' | 'en' }>
 }
 
-function Action({ href, label, value, external }: { href: string; label: string; value: string; external?: boolean }) {
+type ActionProps = { icon: ContactIconName; href: string; label: string; value: string; external?: boolean }
+
+/** One way to reach the farm, as a card you can tap anywhere. */
+function Action({ icon, href, label, value, external }: ActionProps) {
   return (
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="flex items-center justify-between gap-4 rounded-md border-2 border-ink px-5 py-4 text-ink transition-colors hover:bg-ground-sunken"
+      className="group flex items-center gap-5 rounded-2xl bg-ground-sunken p-6 text-ink transition-colors hover:bg-panel-sage"
     >
-      <span>
-        <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">{label}</span>
-        <span className="mt-0.5 block font-heading text-xl font-extrabold">{value}</span>
+      <ContactIcon name={icon} />
+      <span className="min-w-0">
+        <span className="block text-sm font-semibold text-leaf-ink">{label}</span>
+        <span className="mt-0.5 block break-words font-heading text-xl font-bold group-hover:underline">{value}</span>
       </span>
-      <span aria-hidden="true" className="text-2xl">&rarr;</span>
     </a>
   )
 }
@@ -28,7 +32,7 @@ function Action({ href, label, value, external }: { href: string; label: string;
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">{label}</dt>
+      <dt className="text-sm font-semibold text-leaf-ink">{label}</dt>
       <dd className="mt-1 text-ink-deep">{children}</dd>
     </div>
   )
@@ -55,17 +59,17 @@ export default async function ContactPage({ params }: Props) {
   return (
     <>
       <PageHeader eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
-      <div className="px-5 py-10 md:py-14">
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
+      <div className="px-5 pb-28 pt-14 md:px-6 md:pb-36 md:pt-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
           <div className="flex flex-col gap-4">
-            {phone && <Action href={telHref(phone)} label={t('call')} value={formatPhone(phone)} />}
+            {phone && <Action icon="phone" href={telHref(phone)} label={t('call')} value={formatPhone(phone)} />}
             {whatsapp && (
-              <Action href={whatsappHref(whatsapp)} label={tEvents('whatsapp')} value={formatPhone(whatsapp)} external />
+              <Action icon="chat" href={whatsappHref(whatsapp)} label={tEvents('whatsapp')} value={formatPhone(whatsapp)} external />
             )}
-            {email && <Action href={`mailto:${email}`} label={t('write')} value={email} />}
+            {email && <Action icon="mail" href={`mailto:${email}`} label={t('write')} value={email} />}
           </div>
 
-          <dl className="space-y-5 self-start rounded-md bg-panel-sage p-6 md:p-8">
+          <dl className="space-y-5 self-start rounded-2xl border-l-[6px] border-leaf bg-ground p-6 shadow-[0_12px_40px_rgb(18_48_12/0.1)] md:p-10">
             {settings.owner && <Row label={t('owner')}>{settings.owner}</Row>}
             {address && (
               <Row label={tCommon('address')}>

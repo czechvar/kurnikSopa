@@ -42,7 +42,7 @@ export async function HeaderUserMenu({ locale }: Props) {
         <summary className="cursor-pointer list-none text-sm font-semibold text-ink">
           {user.firstName ?? user.email} <span aria-hidden="true">▾</span>
         </summary>
-        <div className="absolute right-0 z-50 mt-2 min-w-44 rounded border border-line bg-ground p-2 shadow-lg">
+        <div className="absolute right-0 z-50 mt-2 min-w-44 rounded-2xl border border-line bg-ground p-2 shadow-lg">
           <Link href="/ucet" className="block rounded px-3 py-2 text-sm hover:bg-ground-sunken">
             {t('account')}
           </Link>

@@ -59,7 +59,7 @@ export function AddToCartButton({ productId, productName, minimumOrder = 1 }: Pr
 
   return (
     <div className="flex items-center gap-3">
-      <div className="flex items-center gap-1 rounded border-2 border-ink">
+      <div className="flex items-center gap-1 rounded-full border-2 border-ink px-1">
         <button
           type="button"
           onClick={() => setQty(Math.max(minimumOrder, qty - 1))}

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { buttonClass } from '@/components/ui/button'
 
 type Props = {
   userId: number
@@ -49,30 +50,30 @@ export function PersonalInfoForm({ userId, email, defaultValues }: Props) {
       <h2 id="personal-h2" className="text-xl font-semibold mb-4">{t('title')}</h2>
       <form onSubmit={onSubmit} className="space-y-4">
         {success && (
-          <div role="status" className="rounded-lg bg-green-50 text-green-800 px-4 py-3">{t('successSaved')}</div>
+          <div role="status" className="rounded-xl bg-green-50 text-green-800 px-4 py-3">{t('successSaved')}</div>
         )}
         {errorKey && (
-          <div role="alert" className="rounded-lg bg-red-50 text-red-800 px-4 py-3">{t(errorKey)}</div>
+          <div role="alert" className="rounded-xl bg-red-50 text-red-800 px-4 py-3">{t(errorKey)}</div>
         )}
         <div>
           <span className="block text-sm font-medium mb-1">{t('email')}</span>
-          <p className="rounded-lg border border-line bg-ground-sunken px-3 py-2 text-ink-muted">{email}</p>
+          <p className="rounded-xl border border-line bg-ground-sunken px-4 py-2.5 text-ink-muted">{email}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="firstName" className="block text-sm font-medium mb-1">{t('firstName')}</label>
-            <input id="firstName" required value={values.firstName} onChange={(e) => setValues((v) => ({ ...v, firstName: e.target.value }))} className="w-full rounded-lg border border-gray-300 px-3 py-2" />
+            <input id="firstName" required value={values.firstName} onChange={(e) => setValues((v) => ({ ...v, firstName: e.target.value }))} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" />
           </div>
           <div>
             <label htmlFor="lastName" className="block text-sm font-medium mb-1">{t('lastName')}</label>
-            <input id="lastName" required value={values.lastName} onChange={(e) => setValues((v) => ({ ...v, lastName: e.target.value }))} className="w-full rounded-lg border border-gray-300 px-3 py-2" />
+            <input id="lastName" required value={values.lastName} onChange={(e) => setValues((v) => ({ ...v, lastName: e.target.value }))} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" />
           </div>
         </div>
         <div>
           <label htmlFor="phone" className="block text-sm font-medium mb-1">{t('phone')}</label>
-          <input id="phone" type="tel" required value={values.phone} onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))} className="w-full rounded-lg border border-gray-300 px-3 py-2" />
+          <input id="phone" type="tel" required value={values.phone} onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" />
         </div>
-        <button type="submit" disabled={submitting} className="bg-ink text-ground font-semibold rounded-lg px-5 py-2 hover:bg-ink-deep disabled:opacity-60">
+        <button type="submit" disabled={submitting} className={buttonClass('primary')}>
           {t('save')}
         </button>
       </form>

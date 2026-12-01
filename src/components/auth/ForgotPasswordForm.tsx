@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { buttonClass } from '@/components/ui/button'
 
 export function ForgotPasswordForm() {
   const t = useTranslations('auth.forgot')
@@ -26,7 +27,7 @@ export function ForgotPasswordForm() {
 
   if (done) {
     return (
-      <div role="status" className="rounded-lg bg-green-50 text-green-800 px-4 py-3">
+      <div role="status" className="rounded-xl bg-green-50 text-green-800 px-4 py-3">
         {t('successBody')}
       </div>
     )
@@ -43,13 +44,13 @@ export function ForgotPasswordForm() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2"
+          className="w-full rounded-xl border border-ink/60 px-4 py-2.5"
         />
       </div>
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-ink text-ground font-semibold rounded-lg py-2.5 hover:bg-ink-deep disabled:opacity-60"
+        className={buttonClass('primary', 'md', 'w-full')}
       >
         {t('submit')}
       </button>

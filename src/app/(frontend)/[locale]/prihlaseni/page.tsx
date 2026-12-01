@@ -6,6 +6,7 @@ import { redirect } from '@/lib/i18n/routing'
 import { formatPhone } from '@/lib/utils'
 import { LoginForm } from '@/components/auth/LoginForm'
 import type { SiteSetting } from '@/payload-types'
+import { PageHeader } from '@/components/ui/PageHeader'
 
 type Props = {
   params: Promise<{ locale: 'cs' | 'en' }>
@@ -34,12 +35,14 @@ export default async function LoginPage({ params, searchParams }: Props) {
   const t = await getTranslations({ locale, namespace: 'auth.login' })
 
   return (
-    <div className="mx-auto max-w-md px-6 py-12">
-      <h1 className="mb-6 text-3xl font-bold text-ink">{t('title')}</h1>
-      <LoginForm
-        next={safeNext(next)}
-        farmPhone={settings.contact?.phone ? formatPhone(settings.contact.phone) : null}
-      />
-    </div>
+    <>
+      <PageHeader compact title={t('title')} />
+      <div className="mx-auto max-w-md px-5 py-12 md:py-16">
+        <LoginForm
+          next={safeNext(next)}
+          farmPhone={settings.contact?.phone ? formatPhone(settings.contact.phone) : null}
+        />
+      </div>
+    </>
   )
 }

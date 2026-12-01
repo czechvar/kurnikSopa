@@ -103,38 +103,41 @@ export function CartView({ cart, locale }: Props) {
           const unitPrice = typeof p === 'object' ? p.price : 0
           const minOrder = typeof p === 'object' ? (p.minimumOrder ?? 1) : 1
           return (
-            <li key={idx} className="flex items-center gap-4 py-4">
-              <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-md bg-ground-sunken">
+            <li key={idx} className="flex flex-wrap items-center gap-4 py-4 sm:flex-nowrap">
+              <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl bg-ground-sunken">
                 {img && <Image src={img} alt={name} width={80} height={80} className="h-full w-full object-cover" />}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="truncate font-semibold text-ink">{name}</div>
+                <div className="font-semibold text-ink sm:truncate">{name}</div>
                 <div className="text-sm text-ink-muted">{formatCzk(unitPrice)}{typeof p === 'object' && p.unit ? ` / ${p.unit}` : ''}</div>
               </div>
-              <div className="flex items-center gap-2">
+              {/* Its own row on phones, so the product name keeps its width. */}
+              <div className="flex w-full items-center gap-4 sm:w-auto">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => updateQty(idx, Math.max(minOrder, it.quantity - 1))}
+                    disabled={submitting || it.quantity <= minOrder}
+                    aria-label={t('lineItem.qty')}
+                    className="h-9 w-9 rounded-full border border-ink/60 disabled:opacity-30"
+                  >−</button>
+                  <span className="w-8 text-center">{it.quantity}</span>
+                  <button
+                    type="button"
+                    onClick={() => updateQty(idx, it.quantity + 1)}
+                    disabled={submitting}
+                    aria-label={t('lineItem.qty')}
+                    className="h-9 w-9 rounded-full border border-ink/60 disabled:opacity-30"
+                  >+</button>
+                </div>
+                <div className="min-w-24 flex-1 whitespace-nowrap text-right font-semibold">{formatCzk(unitPrice * it.quantity)}</div>
                 <button
                   type="button"
-                  onClick={() => updateQty(idx, Math.max(minOrder, it.quantity - 1))}
-                  disabled={submitting || it.quantity <= minOrder}
-                  aria-label={t('lineItem.qty')}
-                  className="h-8 w-8 rounded border border-line disabled:opacity-30"
-                >−</button>
-                <span className="w-8 text-center">{it.quantity}</span>
-                <button
-                  type="button"
-                  onClick={() => updateQty(idx, it.quantity + 1)}
+                  onClick={() => remove(idx)}
                   disabled={submitting}
-                  aria-label={t('lineItem.qty')}
-                  className="h-8 w-8 rounded border border-line disabled:opacity-30"
-                >+</button>
+                  className="text-sm text-red-700 hover:underline"
+                >{t('lineItem.remove')}</button>
               </div>
-              <div className="w-24 text-right font-semibold">{formatCzk(unitPrice * it.quantity)}</div>
-              <button
-                type="button"
-                onClick={() => remove(idx)}
-                disabled={submitting}
-                className="text-sm text-red-700 hover:underline"
-              >{t('lineItem.remove')}</button>
             </li>
           )
         })}

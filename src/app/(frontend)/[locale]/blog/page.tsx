@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { getPayload } from '@/lib/payload'
-import { getMediaUrl } from '@/lib/media'
+import { focalPosition, getMediaUrl } from '@/lib/media'
 import { Link } from '@/lib/i18n/routing'
 import { publishedPostsWhere } from '@/lib/posts/queries'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -35,14 +35,14 @@ export default async function BlogPage({ params }: Props) {
   return (
     <>
       <PageHeader eyebrow={t('eyebrow')} title={t('title')} lead={t('subtitle')} />
-      <div className="px-5 py-10 md:py-14">
+      <div className="px-5 py-14 md:px-6 md:py-20">
         {!lead ? (
           <p className="mx-auto max-w-xl text-center text-ink-muted">{t('empty')}</p>
         ) : (
-          <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-6xl">
             <LeadPost post={lead} locale={locale} />
             {rest.length > 0 && (
-              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((post, i) => (
                   <PostCard key={post.id} post={post} locale={locale} index={i + 1} />
                 ))}
@@ -70,7 +70,7 @@ function LeadPost({ post, locale }: { post: Post; locale: 'cs' | 'en' }) {
   return (
     <Link
       href={{ pathname: '/blog/[slug]', params: { slug: post.slug! } }}
-      className="group grid overflow-hidden rounded-md border border-line bg-ground transition-colors hover:border-ink md:grid-cols-[1.2fr_1fr]"
+      className="group grid overflow-hidden rounded-2xl bg-ground-sunken transition-shadow hover:shadow-[0_14px_40px_rgb(18_48_12/0.14)] md:grid-cols-[1.2fr_1fr]"
     >
       <div className="relative aspect-[4/3] bg-panel-sage md:aspect-auto md:min-h-72">
         {imageUrl ? (
@@ -81,6 +81,7 @@ function LeadPost({ post, locale }: { post: Post; locale: 'cs' | 'en' }) {
             priority
             sizes="(min-width: 768px) 55vw, 100vw"
             className="object-cover"
+            style={{ objectPosition: focalPosition(cover) }}
           />
         ) : (
           <div className="flex h-full items-center justify-center">
@@ -90,7 +91,7 @@ function LeadPost({ post, locale }: { post: Post; locale: 'cs' | 'en' }) {
       </div>
       <div className="flex flex-col justify-center p-6 md:p-8">
         {date && post.publishedAt && (
-          <time dateTime={post.publishedAt} className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
+          <time dateTime={post.publishedAt} className="text-sm text-ink-muted">
             {date}
           </time>
         )}

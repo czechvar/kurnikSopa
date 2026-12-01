@@ -5,6 +5,7 @@ import config from '@payload-config'
 import { Link, redirect } from '@/lib/i18n/routing'
 import { buttonClass } from '@/components/ui/button'
 import { AccessRequestForm } from '@/components/auth/AccessRequestForm'
+import { PageHeader } from '@/components/ui/PageHeader'
 
 type Props = {
   params: Promise<{ locale: 'cs' | 'en' }>
@@ -26,18 +27,22 @@ export default async function AccessRequestPage({ params, searchParams }: Props)
 
   if (status === 'requested') {
     return (
-      <div className="mx-auto max-w-md px-6 py-12 space-y-6">
-        <h1 className="text-3xl font-bold text-ink">{t('success.title')}</h1>
-        <p className="text-ink-muted">{t('success.body')}</p>
-        <Link href="/produkty" className={buttonClass('outline')}>{t('success.cta')}</Link>
-      </div>
+      <>
+        <PageHeader compact title={t('success.title')} />
+        <div className="mx-auto max-w-md space-y-6 px-5 py-12 md:py-16">
+          <p className="text-ink-muted">{t('success.body')}</p>
+          <Link href="/produkty" className={buttonClass('primary')}>{t('success.cta')}</Link>
+        </div>
+      </>
     )
   }
 
   return (
-    <div className="mx-auto max-w-md px-6 py-12">
-      <h1 className="mb-6 text-3xl font-bold text-ink">{t('title')}</h1>
-      <AccessRequestForm />
-    </div>
+    <>
+      <PageHeader compact title={t('title')} />
+      <div className="mx-auto max-w-md px-5 py-12 md:py-16">
+        <AccessRequestForm />
+      </div>
+    </>
   )
 }

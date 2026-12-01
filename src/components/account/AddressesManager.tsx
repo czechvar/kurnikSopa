@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import type { User } from '@/payload-types'
+import { buttonClass } from '@/components/ui/button'
 
 type Address = NonNullable<User['addresses']>[number]
 
@@ -70,41 +71,41 @@ export function AddressesManager({ userId, defaultAddresses }: Props) {
       <h2 id="addresses-h2" className="text-xl font-semibold mb-4">{t('title')}</h2>
       <form onSubmit={save} className="space-y-6">
         {success && (
-          <div role="status" className="rounded-lg bg-green-50 text-green-800 px-4 py-3">{t('successSaved')}</div>
+          <div role="status" className="rounded-xl bg-green-50 text-green-800 px-4 py-3">{t('successSaved')}</div>
         )}
         {errorKey && (
-          <div role="alert" className="rounded-lg bg-red-50 text-red-800 px-4 py-3">{t(errorKey as 'errors.generic')}</div>
+          <div role="alert" className="rounded-xl bg-red-50 text-red-800 px-4 py-3">{t(errorKey as 'errors.generic')}</div>
         )}
         {rows.length === 0 && <p className="text-ink-muted">{t('empty')}</p>}
         {rows.map((r, i) => (
-          <fieldset key={i} className="border border-gray-200 rounded-lg p-4 space-y-3">
+          <fieldset key={i} className="rounded-2xl border border-line p-5 space-y-3">
             <legend className="px-2 text-sm font-medium">{r.label || `#${i + 1}`}</legend>
             <div>
               <label className="block text-sm font-medium mb-1">{t('label')}</label>
-              <input value={r.label ?? ''} onChange={(e) => update(i, { label: e.target.value })} className="w-full rounded-lg border border-gray-300 px-3 py-2" />
+              <input value={r.label ?? ''} onChange={(e) => update(i, { label: e.target.value })} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">{t('street')}</label>
-              <input required value={r.street} onChange={(e) => update(i, { street: e.target.value })} className="w-full rounded-lg border border-gray-300 px-3 py-2" />
+              <input required value={r.street} onChange={(e) => update(i, { street: e.target.value })} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium mb-1">{t('city')}</label>
-                <input required value={r.city} onChange={(e) => update(i, { city: e.target.value })} className="w-full rounded-lg border border-gray-300 px-3 py-2" />
+                <input required value={r.city} onChange={(e) => update(i, { city: e.target.value })} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" />
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1">{t('zip')}</label>
-                <input required value={r.zip} onChange={(e) => update(i, { zip: e.target.value })} className="w-full rounded-lg border border-gray-300 px-3 py-2" />
+                <input required value={r.zip} onChange={(e) => update(i, { zip: e.target.value })} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" />
               </div>
             </div>
             <button type="button" onClick={() => remove(i)} className="text-sm text-red-700 hover:underline">{t('remove')}</button>
           </fieldset>
         ))}
         <div className="flex gap-3">
-          <button type="button" onClick={add} className="border border-ink text-ink font-semibold rounded-lg px-5 py-2 hover:bg-ground-sunken">
+          <button type="button" onClick={add} className={buttonClass('outline')}>
             {t('addRow')}
           </button>
-          <button type="submit" disabled={submitting} className="bg-ink text-ground font-semibold rounded-lg px-5 py-2 hover:bg-ink-deep disabled:opacity-60">
+          <button type="submit" disabled={submitting} className={buttonClass('primary')}>
             {t('save')}
           </button>
         </div>

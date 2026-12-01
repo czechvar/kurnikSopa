@@ -45,8 +45,8 @@ export const Pages: CollectionConfig = {
         // Only the About page renders its photos (src/app/(frontend)/[locale]/o-nas).
         condition: isAboutPage,
         description: {
-          cs: 'Široká fotka pod nadpisem stránky. Co má zůstat vidět, nastavíte bodem zájmu v detailu fotky (Obrázky).',
-          en: 'Wide photo under the page heading. Set what must stay in view with the focal point on the photo (Media).',
+          cs: 'Fotka ve vejci vedle textu a vedle odkazu O nás na úvodní stránce. Co má zůstat vidět, nastavíte bodem zájmu v detailu fotky (Obrázky).',
+          en: 'The egg-shaped photo beside the text, also shown by the About link on the homepage. Set what must stay in view with the focal point on the photo (Media).',
         },
       },
     },

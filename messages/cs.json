@@ -37,7 +37,8 @@
       "open": "Otevřít menu",
       "close": "Zavřít menu"
     },
-    "callUs": "Zavolat"
+    "callUs": "Zavolat",
+    "breadcrumbs": "Kde jste"
   },
   "home": {
     "hero": {
@@ -91,11 +92,6 @@
         "body": "Mladé výhonky hrášku, ředkvičky a slunečnice. Plné vitamínů a intenzivní chuti dospělých rostlin. Skvělé do salátů, na chleba nebo jako dekorace na talíř."
       }
     },
-    "panel": {
-      "title": "Přímo od farmáře",
-      "body": "Objednáte online, vyzvednete na farmě nebo vám to dovezeme po okolí.",
-      "cta": "Do obchodu"
-    },
     "farmSection": {
       "eyebrow": "Na louce a v sadu",
       "title": "Co chováme a pěstujeme"
@@ -104,6 +100,18 @@
       "eyebrow": "Blog",
       "title": "Novinky z farmy",
       "all": "Všechny články"
+    },
+    "gallery": {
+      "eyebrow": "Ze života farmy"
+    },
+    "stats": {
+      "eyebrow": "V číslech",
+      "title": "Farma, jak opravdu vypadá"
+    },
+    "cta": {
+      "title": "Ochutnejte rozdíl",
+      "body": "Podívejte se, co je právě k mání, a objednejte si na nejbližší vyzvednutí.",
+      "button": "Do obchodu"
     }
   },
   "products": {
@@ -275,7 +283,7 @@
     "empty": "Zatím tu žádné články nejsou. Brzy přibudou.",
     "backToList": "Zpět na blog",
     "readMore": "Číst dál",
-    "eyebrow": "Blog",
+    "eyebrow": "Novinky z farmy",
     "preview": {
       "label": "Náhled",
       "draft": "tuto verzi článku zatím nikdo kromě vás nevidí. Až bude hotová, publikujte ji v administraci.",
@@ -782,5 +790,15 @@
     "section7Title": "7. Změny těchto zásad",
     "section7Body": "Zásady můžeme aktualizovat, například při změně zpracovatelů. Aktuální znění je vždy na této stránce; podstatné změny oznámíme registrovaným zákazníkům e-mailem.",
     "validFrom": "Tyto zásady jsou platné od [Doplňte datum]."
+  },
+  "howTo": {
+    "eyebrow": "Jak to funguje",
+    "title": "Přímo od farmáře",
+    "lead": "Objednáte online, vyzvednete si sami a zaplatíte až při převzetí.",
+    "orderTitle": "Jak objednat",
+    "orderBody": "Vyberte si z nabídky, nebo si rezervujte kus z chystaného turnusu. Účet k tomu nepotřebujete.",
+    "pickupTitle": "Vyzvednutí a platba",
+    "pickupBody": "Objednávku si vyzvednete na odběrném místě a zaplatíte hotově při převzetí.",
+    "ask": "Raději po telefonu?"
   }
 }

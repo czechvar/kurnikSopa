@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from '@/lib/i18n/routing'
 import { useTranslations } from 'next-intl'
 import { mapPayloadError } from '@/lib/auth/errors'
+import { buttonClass } from '@/components/ui/button'
 
 export function ResetPasswordForm({ token }: { token: string }) {
   const t = useTranslations('auth.reset')
@@ -50,19 +51,19 @@ export function ResetPasswordForm({ token }: { token: string }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {errorKey && (
-        <div role="alert" className="rounded-lg bg-red-50 text-red-800 px-4 py-3">
+        <div role="alert" className="rounded-xl bg-red-50 text-red-800 px-4 py-3">
           {t(`errors.${errorKey}`)}
         </div>
       )}
       <div>
         <label htmlFor="password" className="block text-sm font-medium mb-1">{t('password')}</label>
-        <input id="password" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-lg border border-gray-300 px-3 py-2" autoComplete="new-password" />
+        <input id="password" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" autoComplete="new-password" />
       </div>
       <div>
         <label htmlFor="passwordConfirm" className="block text-sm font-medium mb-1">{t('passwordConfirm')}</label>
-        <input id="passwordConfirm" type="password" required minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} className="w-full rounded-lg border border-gray-300 px-3 py-2" autoComplete="new-password" />
+        <input id="passwordConfirm" type="password" required minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} className="w-full rounded-xl border border-ink/60 px-4 py-2.5" autoComplete="new-password" />
       </div>
-      <button type="submit" disabled={submitting} className="w-full bg-ink text-ground font-semibold rounded-lg py-2.5 hover:bg-ink-deep disabled:opacity-60">
+      <button type="submit" disabled={submitting} className={buttonClass('primary', 'md', 'w-full')}>
         {t('submit')}
       </button>
     </form>

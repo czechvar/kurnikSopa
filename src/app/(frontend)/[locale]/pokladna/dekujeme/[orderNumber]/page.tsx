@@ -32,10 +32,8 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
   const isGuest = !order.customer
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-12">
-      <ThankYouContent order={order} settings={settings} locale={locale} isGuest={isGuest} isBooking={Boolean(order.batch)}>
-        <BookingPanel payload={payload} order={order} settings={settings} locale={locale} token={token} />
-      </ThankYouContent>
-    </div>
+    <ThankYouContent order={order} settings={settings} locale={locale} isGuest={isGuest} isBooking={Boolean(order.batch)}>
+      <BookingPanel payload={payload} order={order} settings={settings} locale={locale} token={token} />
+    </ThankYouContent>
   )
 }
