@@ -58,13 +58,13 @@ export function AcceptInvitationForm({ token, farmPhone }: { token: string; farm
     }
   }
 
-  const input = 'w-full rounded border border-line bg-ground px-3 py-2 text-ink focus:border-ink focus:outline-none'
+  const input = 'w-full rounded-xl border border-ink/60 bg-ground px-4 py-2.5 text-ink focus:border-ink focus:outline-none'
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <p className="text-ink-muted">{t('intro')}</p>
       {errorKey && (
-        <div role="alert" className="rounded bg-red-50 px-4 py-3 text-red-800">
+        <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-800">
           {t(`errors.${errorKey}` as never)}
           {errorKey === 'tokenExpired' && farmPhone && <span className="block pt-1 text-sm">{t('callUs', { phone: farmPhone })}</span>}
         </div>

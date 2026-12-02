@@ -10,7 +10,7 @@ type Props = {
   locale: 'cs' | 'en'
 }
 
-/** One event in the list. The marigold date block is the visual — no photo needed. */
+/** One event in the list. The yellow date egg is the visual — no photo needed. */
 export async function EventRow({ event, locale }: Props) {
   const t = await getTranslations('events')
   const spotsLeft =
@@ -24,7 +24,7 @@ export async function EventRow({ event, locale }: Props) {
   return (
     <Link
       href={{ pathname: '/akce/[slug]', params: { slug: event.slug } }}
-      className="group flex items-center gap-4 rounded-md border border-line bg-ground p-4 transition-colors hover:border-ink md:gap-6 md:p-5"
+      className="group flex items-center gap-4 rounded-2xl border-l-[6px] border-leaf bg-ground p-4 shadow-[0_12px_40px_rgb(18_48_12/0.07)] transition-shadow hover:shadow-[0_14px_40px_rgb(18_48_12/0.16)] md:gap-7 md:p-6"
     >
       <DateBlock date={event.date} locale={locale} />
       <div className="min-w-0 flex-1">

@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { Bricolage_Grotesque, Parkinsans } from 'next/font/google'
+import { Caveat, Inter, Sen } from 'next/font/google'
 import { routing } from '@/lib/i18n/routing'
 import { Header } from '@/components/layout/Header'
 import { HeaderUserMenu } from '@/components/layout/HeaderUserMenu'
@@ -16,16 +16,22 @@ import {
 } from '@/components/cookies/CookieConsentHeadScripts'
 import { CookieConsentClient } from '@/components/cookies/CookieConsentClient'
 
-const bricolage = Bricolage_Grotesque({
+const inter = Inter({
   subsets: ['latin', 'latin-ext'],
-  weight: ['800'],
-  variable: '--font-bricolage',
+  variable: '--font-inter',
   display: 'swap',
 })
 
-const parkinsans = Parkinsans({
+const sen = Sen({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-parkinsans',
+  variable: '--font-sen',
+  display: 'swap',
+})
+
+const caveat = Caveat({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['700'],
+  variable: '--font-caveat',
   display: 'swap',
 })
 
@@ -45,7 +51,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const skipLabel = (await getTranslations({ locale, namespace: 'nav' }))('skipToContent')
 
   return (
-    <html lang={locale} className={`${bricolage.variable} ${parkinsans.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${sen.variable} ${caveat.variable}`}>
       <head>
         <CookieConsentHeadScripts />
       </head>
@@ -54,7 +60,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider messages={messages}>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-ground"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ground"
           >
             {skipLabel}
           </a>

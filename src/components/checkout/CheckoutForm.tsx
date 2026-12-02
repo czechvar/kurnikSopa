@@ -129,11 +129,11 @@ export function CheckoutForm({ cart, user, pickupPoints, locale }: Props) {
   }
 
   const err = (k: string) => errors[k] ? t(`errors.${errors[k]}` as never) : null
-  const input = 'w-full rounded border border-line bg-ground px-3 py-2 text-ink focus:border-ink focus:outline-none'
+  const input = 'w-full rounded-xl border border-ink/60 bg-ground px-4 py-2.5 text-ink focus:border-ink focus:outline-none'
 
   return (
     <form onSubmit={onSubmit} className="space-y-8">
-      <section className="rounded-md border border-line bg-ground p-6">
+      <section className="rounded-2xl border border-line bg-ground p-6">
         <h2 className="mb-4 text-lg font-semibold text-ink">{tCart('summary.subtotal')}</h2>
         <ul className="space-y-2 text-sm">
           {(cart.items ?? []).map((it, idx) => {
@@ -155,7 +155,7 @@ export function CheckoutForm({ cart, user, pickupPoints, locale }: Props) {
       </section>
 
       {isGuest && (
-        <section className="rounded-md border border-line bg-ground-sunken p-4 text-sm text-ink">
+        <section className="rounded-2xl border border-line bg-ground-sunken p-4 text-sm text-ink">
           <p className="font-semibold">{t('guest.title')}</p>
           <p className="mt-1 text-ink-muted">{t('guest.hint')}</p>
           <p className="mt-2">
@@ -167,7 +167,7 @@ export function CheckoutForm({ cart, user, pickupPoints, locale }: Props) {
         </section>
       )}
 
-      <section className="space-y-4 rounded-md border border-line bg-ground p-6">
+      <section className="space-y-4 rounded-2xl border border-line bg-ground p-6">
         <h2 className="text-lg font-semibold text-ink">{t('sections.customer')}</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block">
@@ -197,7 +197,7 @@ export function CheckoutForm({ cart, user, pickupPoints, locale }: Props) {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-md border border-line bg-ground p-6">
+      <section className="space-y-4 rounded-2xl border border-line bg-ground p-6">
         <h2 className="text-lg font-semibold text-ink">{t('sections.pickup')}</h2>
         <p className="text-sm text-ink-muted">{t('pickup.intro')}</p>
         <fieldset className="space-y-2">
@@ -205,7 +205,7 @@ export function CheckoutForm({ cart, user, pickupPoints, locale }: Props) {
           {pickupPoints.map(p => (
             <label
               key={p.id}
-              className={`flex cursor-pointer items-start gap-3 rounded border p-3 ${pickupPointId === p.id ? 'border-ink bg-ground-sunken' : 'border-line'}`}
+              className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 ${pickupPointId === p.id ? 'border-ink bg-ground-sunken' : 'border-line'}`}
             >
               <input
                 type="radio"
@@ -239,7 +239,7 @@ export function CheckoutForm({ cart, user, pickupPoints, locale }: Props) {
         </label>
       </section>
 
-      <section className="space-y-2 rounded-md border border-line bg-ground p-6">
+      <section className="space-y-2 rounded-2xl border border-line bg-ground p-6">
         <h2 className="text-lg font-semibold text-ink">{t('sections.payment')}</h2>
         <p className="text-sm text-ink">{t('payment.cash')}</p>
       </section>

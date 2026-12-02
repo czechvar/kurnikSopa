@@ -18,7 +18,7 @@ export async function PreviewBanner({ status, publishedAt, locale }: Props) {
   return (
     <aside
       aria-label={t('label')}
-      className="mb-8 rounded-md border border-accent-strong bg-accent px-4 py-3 text-sm text-ink-deep"
+      className="mb-8 rounded-2xl border border-accent-strong bg-accent px-4 py-3 text-sm text-ink-deep"
     >
       <p className="font-semibold">
         {t('label')}: {t(status, { date })}

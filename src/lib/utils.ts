@@ -21,12 +21,13 @@ export function formatDate(date: string | Date, locale: string = 'cs'): string {
 }
 
 /**
- * Format phone number: "+420 774 801 667"
+ * Format phone number: "+420 774 801 667", with no-break spaces so it stays on
+ * one line inside a button.
  */
 export function formatPhone(phone: string): string {
   const cleaned = phone.replace(/\D/g, '')
   if (cleaned.length === 9) {
-    return `+420 ${cleaned.slice(0, 3)} ${cleaned.slice(3, 6)} ${cleaned.slice(6)}`
+    return `+420\u00a0${cleaned.slice(0, 3)}\u00a0${cleaned.slice(3, 6)}\u00a0${cleaned.slice(6)}`
   }
-  return phone
+  return phone.replace(/\s/g, '\u00a0')
 }

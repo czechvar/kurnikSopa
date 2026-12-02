@@ -2,23 +2,64 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Kurník & Šopa — light palette (spec 2026-10-03 §1). Contrast pairs are
-     checked by tests/unit/design/contrast.test.ts. Marigold is a fill only:
-     on the light ground it is 1.7:1 and must never be used for text. */
-  --color-ground: #FFFDFB;
-  --color-ground-sunken: #F6F1EA;
-  --color-ink: #285A5B;
-  --color-ink-muted: #456766;
-  --color-ink-deep: #0D2120;
-  --color-accent: #FFB84D;
-  --color-accent-strong: #F2A63A;
-  --color-panel-blush: #F2E7E4;
-  --color-panel-sage: #DDE6E2;
-  --color-line: #E8E2DB;
+  /* Kurník & Šopa palette. Contrast pairs are checked by
+     tests/unit/design/contrast.test.ts. Yellow (accent) and lime (leaf) are
+     fills only: on the light ground both are far too faint for text. Text that
+     should read as green uses leaf-ink. */
+  --color-ground: #FFFFFF;
+  --color-ground-sunken: #F6F7F3;
+  --color-ink: #1E4616;
+  --color-ink-muted: #4F584B;
+  --color-ink-deep: #12300C;
+  --color-accent: #F6CE21;
+  --color-accent-strong: #E9BD0D;
+  --color-leaf: #84C224;
+  --color-leaf-ink: #467A10;
+  --color-panel-butter: #FDF4CF;
+  --color-panel-sage: #E7F0D8;
+  --color-line: #DDE2D6;
 
   /* Fonts — variable Google fonts wired via next/font in the locale layout */
-  --font-sans: var(--font-parkinsans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-bricolage), var(--font-parkinsans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sen), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-caveat), ui-rounded, cursive;
+}
+
+:root {
+  /* How dark the green laid over photos is wherever text sits on them. The
+     contrast test proves white text survives it on a pure white photo. */
+  --photo-shade: 0.66;
+}
+
+/* Handwritten line above a heading. */
+@utility eyebrow {
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-leaf-ink);
+}
+
+/* Egg-like crops for photos and counters. */
+@utility shape-egg {
+  border-radius: 58% 42% 46% 54% / 60% 54% 46% 40%;
+}
+@utility shape-egg-alt {
+  border-radius: 44% 56% 56% 44% / 52% 62% 38% 48%;
+}
+
+/* Even green over a photo, for text anywhere on it. */
+@utility photo-shade {
+  background: color-mix(in srgb, var(--color-ink-deep) calc(var(--photo-shade) * 100%), transparent);
+}
+
+/* Full strength behind centred text, lighter towards the edges. */
+@utility photo-shade-center {
+  background: radial-gradient(
+    ellipse 100% 95% at 50% 50%,
+    color-mix(in srgb, var(--color-ink-deep) calc(var(--photo-shade) * 100%), transparent) 0 62%,
+    color-mix(in srgb, var(--color-ink-deep) calc((var(--photo-shade) - 0.22) * 100%), transparent) 100%
+  );
 }
 
 @layer base {
@@ -28,14 +69,15 @@
   .farm-frontend {
     background-color: var(--color-ground);
     color: var(--color-ink);
+    accent-color: var(--color-ink); /* radios and checkboxes */
   }
 
   .farm-frontend h1,
   .farm-frontend h2,
   .farm-frontend h3 {
     font-family: var(--font-heading);
-    font-weight: 800;
-    font-optical-sizing: auto;
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 }
 
@@ -43,16 +85,16 @@
    variables inside Tailwind's utilities layer, and layer order beats
    specificity, so a @layer base override would lose. */
 .farm-frontend .prose {
-  --tw-prose-body: var(--color-ink);
+  --tw-prose-body: var(--color-ink-muted);
   --tw-prose-headings: var(--color-ink);
   --tw-prose-lead: var(--color-ink-muted);
   --tw-prose-links: var(--color-ink);
   --tw-prose-bold: var(--color-ink-deep);
-  --tw-prose-counters: var(--color-ink-muted);
-  --tw-prose-bullets: var(--color-ink-muted);
+  --tw-prose-counters: var(--color-leaf-ink);
+  --tw-prose-bullets: var(--color-leaf);
   --tw-prose-hr: var(--color-line);
   --tw-prose-quotes: var(--color-ink);
-  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-quote-borders: var(--color-leaf);
   --tw-prose-captions: var(--color-ink-muted);
 }
 

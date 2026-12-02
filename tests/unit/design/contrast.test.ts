@@ -23,19 +23,34 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-// Every text-on-surface pair the design uses (spec §1). WCAG 2.1 AA, normal text.
+/** `over` at `alpha` painted on `under`, as the browser composites it. */
+function blend(over: string, under: string, alpha: number): string {
+  const mix = [1, 3, 5].map((i) => {
+    const o = parseInt(over.slice(i, i + 2), 16)
+    const u = parseInt(under.slice(i, i + 2), 16)
+    return Math.round(o * alpha + u * (1 - alpha)).toString(16).padStart(2, '0')
+  })
+  return `#${mix.join('')}`
+}
+
+// Every text-on-surface pair the design uses. WCAG 2.1 AA, normal text.
 const PAIRS: Array<[text: string, surface: string]> = [
   ['ink', 'ground'],
   ['ink', 'ground-sunken'],
-  ['ink', 'panel-blush'],
+  ['ink', 'panel-butter'],
   ['ink', 'panel-sage'],
   ['ink-muted', 'ground'],
   ['ink-muted', 'ground-sunken'],
-  ['ink-muted', 'panel-blush'],
+  ['ink-muted', 'panel-butter'],
   ['ink-muted', 'panel-sage'],
+  ['leaf-ink', 'ground'],
+  ['leaf-ink', 'ground-sunken'],
   ['ink-deep', 'accent'],
+  ['ink-deep', 'accent-strong'],
   ['ground', 'ink'],
   ['ground', 'ink-deep'],
+  ['accent', 'ink'],
+  ['panel-sage', 'ink'],
 ]
 
 describe('colour tokens', () => {
@@ -43,9 +58,16 @@ describe('colour tokens', () => {
     expect(contrast(token(text), token(surface))).toBeGreaterThanOrEqual(4.5)
   })
 
-  // Marigold is a fill, never a text colour. If someone wants accent-coloured
-  // text, this test is where they find out why not.
-  it('accent on ground is too faint for text', () => {
-    expect(contrast(token('accent'), token('ground'))).toBeLessThan(4.5)
+  // Yellow and lime are fills, never text colours on a light ground. If someone
+  // wants text in either, this test is where they find out why not.
+  it.each(['accent', 'leaf'])('%s on ground is too faint for text', (fill) => {
+    expect(contrast(token(fill), token('ground'))).toBeLessThan(4.5)
+  })
+
+  // The farm chooses the photos, so assume the worst: a blank white sky.
+  it('white text stays readable on any photo under the shade', () => {
+    const alpha = Number(css.match(/--photo-shade:\s*([\d.]+);/)?.[1])
+    const worst = blend(token('ink-deep'), '#ffffff', alpha)
+    expect(contrast('#ffffff', worst)).toBeGreaterThanOrEqual(4.5)
   })
 })

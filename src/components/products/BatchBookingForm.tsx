@@ -109,14 +109,14 @@ export function BatchBookingForm({ product, batches, user, locale }: Props) {
   }
 
   const err = (k: string) => (errors[k] ? t(`errors.${errors[k]}` as never, { min: minimum }) : null)
-  const input = 'w-full rounded border border-line bg-ground px-3 py-2 text-ink focus:border-ink focus:outline-none'
+  const input = 'w-full rounded-xl border border-ink/60 bg-ground px-4 py-2.5 text-ink focus:border-ink focus:outline-none'
 
   if (batches.length === 0) {
-    return <p role="status" className="rounded border border-line bg-ground-sunken p-3 text-sm font-semibold text-ink">{t('noBatches')}</p>
+    return <p role="status" className="rounded-2xl bg-ground-sunken p-4 text-sm font-semibold text-ink">{t('noBatches')}</p>
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5 rounded-md border border-line bg-ground p-5">
+    <form onSubmit={submit} className="space-y-5 rounded-2xl border border-line bg-ground p-5">
       <h2 className="text-lg font-semibold text-ink">{t('title')}</h2>
 
       <fieldset className="space-y-2">
@@ -124,7 +124,7 @@ export function BatchBookingForm({ product, batches, user, locale }: Props) {
         {batches.map(b => {
           const full = b.remaining <= 0
           return (
-            <label key={b.id} className={`flex items-start gap-3 rounded border p-3 ${full ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'} ${batchId === b.id ? 'border-ink bg-ground-sunken' : 'border-line'}`}>
+            <label key={b.id} className={`flex items-start gap-3 rounded-xl border p-3 ${full ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'} ${batchId === b.id ? 'border-ink bg-ground-sunken' : 'border-line'}`}>
               <input type="radio" name="batch" disabled={full} checked={batchId === b.id} onChange={() => { setBatchId(b.id); setDayIndex(null) }} className="mt-1" />
               <span className="text-sm">
                 <span className="block font-semibold text-ink">{b.label}</span>
@@ -145,7 +145,7 @@ export function BatchBookingForm({ product, batches, user, locale }: Props) {
         <fieldset className="space-y-2">
           <legend className="mb-1 block text-sm font-medium">{t('pickupDay')}</legend>
           {batch.pickupDays.map(d => (
-            <label key={d.index} className={`flex cursor-pointer items-center gap-3 rounded border p-3 ${dayIndex === d.index ? 'border-ink bg-ground-sunken' : 'border-line'}`}>
+            <label key={d.index} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${dayIndex === d.index ? 'border-ink bg-ground-sunken' : 'border-line'}`}>
               <input type="radio" name="pickupDay" checked={dayIndex === d.index} onChange={() => setDayIndex(d.index)} />
               <span className="text-sm">{d.label}</span>
             </label>
@@ -157,7 +157,7 @@ export function BatchBookingForm({ product, batches, user, locale }: Props) {
       <div>
         <span className="mb-1 block text-sm font-medium">{t('quantity')}</span>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 rounded border-2 border-ink">
+          <div className="flex items-center gap-1 rounded-full border-2 border-ink px-1">
             <button type="button" onClick={() => setQty(Math.max(minimum, qty - 1))} disabled={qty <= minimum} aria-label={t('quantity')} className="h-10 w-10 disabled:opacity-30">−</button>
             <span className="w-10 text-center" aria-live="polite">{qty}</span>
             <button type="button" onClick={() => setQty(qty + 1)} aria-label={t('quantity')} className="h-10 w-10">+</button>

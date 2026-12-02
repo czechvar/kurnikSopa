@@ -15,7 +15,7 @@ export function FooterCookiesLink() {
     <button
       type="button"
       onClick={handleClick}
-      className="underline underline-offset-4 hover:text-ground"
+      className="underline underline-offset-4 hover:text-accent"
     >
       {t('manageButton')}
     </button>

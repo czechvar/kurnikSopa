@@ -1,40 +1,20 @@
 type Props = {
   eyebrow?: string
   title: string
-  /** h1 for a page's opening block, h2 for sections below it. */
-  as?: 'h1' | 'h2'
-  /** Hairline rules above and below the title — the hero treatment. */
-  ruled?: boolean
+  lead?: string
   align?: 'center' | 'left'
+  /** On a dark ground: white heading, yellow handwriting. */
+  onDark?: boolean
   className?: string
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  as: Tag = 'h2',
-  ruled = false,
-  align = 'center',
-  className = '',
-}: Props) {
-  const center = align === 'center'
-  const rule = <span aria-hidden="true" className={`block h-px bg-ink/30 my-3 ${center ? 'mx-auto w-3/4 max-w-lg' : 'w-24'}`} />
+/** Handwritten eyebrow, heading and an optional one-line lead. */
+export function SectionHeading({ eyebrow, title, lead, align = 'center', onDark = false, className = '' }: Props) {
   return (
-    <div className={`${center ? 'text-center' : ''} ${className}`}>
-      {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink-muted">{eyebrow}</p>
-      )}
-      {ruled && rule}
-      <Tag
-        className={
-          Tag === 'h1'
-            ? 'text-4xl md:text-5xl leading-tight text-ink'
-            : 'mt-1 text-3xl md:text-4xl leading-tight text-ink'
-        }
-      >
-        {title}
-      </Tag>
-      {ruled && rule}
+    <div className={`${align === 'center' ? 'mx-auto max-w-3xl text-center' : ''} ${className}`}>
+      {eyebrow && <p className={`eyebrow ${onDark ? 'text-accent' : ''}`}>{eyebrow}</p>}
+      <h2 className={`mt-1 text-3xl leading-tight md:text-4xl ${onDark ? 'text-ground' : 'text-ink'}`}>{title}</h2>
+      {lead && <p className={`mt-3 text-lg ${onDark ? 'text-panel-sage' : 'text-ink-muted'}`}>{lead}</p>}
     </div>
   )
 }

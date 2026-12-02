@@ -37,7 +37,8 @@
       "open": "Open menu",
       "close": "Close menu"
     },
-    "callUs": "Call us"
+    "callUs": "Call us",
+    "breadcrumbs": "You are here"
   },
   "home": {
     "hero": {
@@ -91,11 +92,6 @@
         "body": "Young shoots of pea, radish, and sunflower. Packed with vitamins and the intense flavour of mature plants. Great in salads, on bread, or as a plate garnish."
       }
     },
-    "panel": {
-      "title": "Straight from the farmer",
-      "body": "Order online, pick up at the farm, or we deliver around the region.",
-      "cta": "Go to the shop"
-    },
     "farmSection": {
       "eyebrow": "In the meadow and the orchard",
       "title": "What we raise and grow"
@@ -104,6 +100,18 @@
       "eyebrow": "Blog",
       "title": "News from the farm",
       "all": "All posts"
+    },
+    "gallery": {
+      "eyebrow": "Life on the farm"
+    },
+    "stats": {
+      "eyebrow": "In numbers",
+      "title": "The farm as it really is"
+    },
+    "cta": {
+      "title": "Taste the difference",
+      "body": "See what is available right now and order for the next pickup.",
+      "button": "Go to the shop"
     }
   },
   "products": {
@@ -275,7 +283,7 @@
     "empty": "No posts yet. Check back soon.",
     "backToList": "Back to blog",
     "readMore": "Read more",
-    "eyebrow": "Blog",
+    "eyebrow": "News from the farm",
     "preview": {
       "label": "Preview",
       "draft": "nobody but you can see this version yet. Publish it in the admin when it is ready.",
@@ -681,5 +689,15 @@
     "summaryPurpose": "We use these details to fulfil your order and to meet Czech accounting and tax obligations. We send only transactional e-mails (order confirmation, booking confirmation and reminders, account invitation, password reset), never a newsletter.",
     "summaryProcessors": "Our hosting (Vercel), database (Neon), e-mail delivery (Resend) and file storage (Cloudflare) providers act as processors; some of them store data in the USA under the EU–U.S. Data Privacy Framework. Analytics and marketing tools load only if you allow them in the cookie banner.",
     "summaryRights": "You have the right to access, correct, delete or export your data, to restrict or object to processing, to withdraw consent at any time, and to lodge a complaint with the Czech Office for Personal Data Protection (www.uoou.cz)."
+  },
+  "howTo": {
+    "eyebrow": "How it works",
+    "title": "Straight from the farmer",
+    "lead": "Order online, collect it yourself and pay when you pick it up.",
+    "orderTitle": "How to order",
+    "orderBody": "Choose from what is available, or book a bird from an upcoming batch. You don’t need an account.",
+    "pickupTitle": "Pickup and payment",
+    "pickupBody": "Collect your order at a pickup point and pay in cash when you get it.",
+    "ask": "Rather call us?"
   }
 }
