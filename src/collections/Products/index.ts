@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { slugField } from '@/fields/slug'
+import { MAX_FARM_VIDEOS } from '@/lib/farm-videos'
 import { isAdmin, publishedOrStaffRead } from '../access'
 
 export const Products: CollectionConfig = {
@@ -106,6 +107,20 @@ export const Products: CollectionConfig = {
           required: true,
         },
       ],
+    },
+    {
+      name: 'videos',
+      type: 'upload',
+      relationTo: 'videos',
+      hasMany: true,
+      maxRows: MAX_FARM_VIDEOS,
+      label: { cs: 'Videa z farmy', en: 'Farm videos' },
+      admin: {
+        description: {
+          cs: 'Až tři videa v pořadí, v jakém se mají zobrazit. Na stránce produktu jsou pod tlačítky pro objednání a přehrají se po kliknutí. Stejné video může být u více produktů.',
+          en: 'Up to three videos, in display order. They show under the order buttons on the product page and play on click. The same video can sit on several products.',
+        },
+      },
     },
     {
       name: 'inStock',

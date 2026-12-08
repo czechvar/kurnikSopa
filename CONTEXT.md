@@ -74,3 +74,10 @@ _Avoid_: run, season, cycle, period
 **Payment**:
 Cash handed over at pickup. The site itself never takes money.
 _Avoid_: online payment, deposit, card payment, bank transfer
+
+### Showing the farm
+
+**Farm Video**:
+A short clip of the animals or the farm, shown on a product page and played only when a
+visitor asks for it. One Farm Video can appear on several products.
+_Avoid_: reel, footage, clip (fine in conversation, but not as the name of the thing)
