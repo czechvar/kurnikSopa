@@ -11,6 +11,7 @@ const TABLES = [
   'products',
   'product_categories',
   'media',
+  'videos',
   'posts',
   'post_categories',
   'authors',

@@ -10,6 +10,7 @@ import * as migration_20261006_232158_invitation_accounts from './20261006_23215
 import * as migration_20261006_234107_batches from './20261006_234107_batches';
 import * as migration_20261025_122629_user_locale from './20261025_122629_user_locale';
 import * as migration_20261127_220411_storefront_photos from './20261127_220411_storefront_photos';
+import * as migration_20261208_001956_farm_videos from './20261208_001956_farm_videos';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261127_220411_storefront_photos.up,
     down: migration_20261127_220411_storefront_photos.down,
-    name: '20261127_220411_storefront_photos'
+    name: '20261127_220411_storefront_photos',
+  },
+  {
+    up: migration_20261208_001956_farm_videos.up,
+    down: migration_20261208_001956_farm_videos.down,
+    name: '20261208_001956_farm_videos'
   },
 ];

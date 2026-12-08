@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { getPayload } from '@/lib/payload'
 import { focalPosition, getMediaUrl } from '@/lib/media'
+import { farmVideos } from '@/lib/farm-videos'
 import { getSiteSettings } from '@/lib/site-settings'
 import { formatPhone, formatPrice } from '@/lib/utils'
 import { telHref, whatsappHref } from '@/lib/contact'
@@ -13,6 +14,7 @@ import { findBookableBatches, remainingUnits } from '@/lib/batches/queries'
 import { formatDay } from '@/lib/orders/orderEmails'
 import { AddToCartButton } from '@/components/cart/AddToCartButton'
 import { BatchBookingForm, type BatchOption } from '@/components/products/BatchBookingForm'
+import { FarmVideos } from '@/components/products/FarmVideos'
 import { buttonClass } from '@/components/ui/button'
 import { Burst } from '@/components/ui/Doodles'
 import { HowToOrder } from '@/components/ui/HowToOrder'
@@ -34,7 +36,8 @@ export default async function ProductDetailPage({ params }: Props) {
   const result = await payload.find({
     collection: 'products',
     where: { slug: { equals: slug }, status: { equals: 'published' } },
-    depth: 1,
+    // 2 so each Farm Video arrives with its poster.
+    depth: 2,
     limit: 1,
     locale,
   })
@@ -53,6 +56,7 @@ export default async function ProductDetailPage({ params }: Props) {
     new Intl.DateTimeFormat(locale === 'cs' ? 'cs-CZ' : 'en-GB', { month: 'long', timeZone: 'Europe/Prague' }).format(
       new Date(iso),
     )
+  const videos = farmVideos(product.videos)
   const unit = product.unit ? t(`units.${product.unit}`) : null
   const isBatchProduct = product.soldBy === 'batch'
   const availability = availabilityOf(product)
@@ -176,6 +180,8 @@ export default async function ProductDetailPage({ params }: Props) {
                   )}
                 </div>
               )}
+
+              <FarmVideos videos={videos} className="mt-10" />
             </div>
           </div>
 

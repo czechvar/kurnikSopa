@@ -36,8 +36,10 @@ src/app/(payload)/importMap.js
 .DS_Store
 Thumbs.db
 
-# Media uploads (local dev)
+# Media uploads (local dev, and the test suite's local-disk uploads)
 public/media/
+/media/
+/videos/
 
 # TypeScript
 *.tsbuildinfo

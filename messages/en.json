@@ -142,7 +142,12 @@
     "unavailable": "Currently unavailable",
     "estimatePerPiece": "approx. {amount} per piece at an average {weight} kg",
     "weightRange": "weight {range}",
-    "bookable": "By booking"
+    "bookable": "By booking",
+    "videos": {
+      "heading": "Videos from the farm",
+      "play": "Play video: {title}",
+      "close": "Close video"
+    }
   },
   "events": {
     "title": "Farm events",

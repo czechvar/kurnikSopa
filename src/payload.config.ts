@@ -14,6 +14,7 @@ import sharp from 'sharp'
 import { Users } from '@/collections/Users'
 import { Carts } from '@/collections/Carts'
 import { Media } from '@/collections/Media'
+import { Videos } from '@/collections/Videos'
 import { Products } from '@/collections/Products'
 import { ProductCategories } from '@/collections/ProductCategories'
 import { Events } from '@/collections/Events'
@@ -48,6 +49,7 @@ export default buildConfig({
     Users,
     Carts,
     Media,
+    Videos,
     Products,
     ProductCategories,
     Events,
@@ -117,8 +119,13 @@ export default buildConfig({
     s3Storage({
       collections: {
         media: { prefix: 'media' },
+        videos: { prefix: 'videos' },
       },
       bucket: process.env.S3_BUCKET || '',
+      // Without a bucket, files go to local disk: the test suite and a local
+      // run with S3_BUCKET blanked. A deployment without one fails either way
+      // (see CLAUDE.md, Deployment Notes).
+      enabled: Boolean(process.env.S3_BUCKET),
       clientUploads: clientUploadsEnabled(),
       config: {
         endpoint: process.env.S3_ENDPOINT,

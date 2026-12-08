@@ -142,7 +142,12 @@
     "unavailable": "Momentálně není k dispozici",
     "estimatePerPiece": "přibližně {amount} za kus při průměrné váze {weight} kg",
     "weightRange": "váha {range}",
-    "bookable": "Na rezervaci"
+    "bookable": "Na rezervaci",
+    "videos": {
+      "heading": "Videa z farmy",
+      "play": "Pustit video: {title}",
+      "close": "Zavřít video"
+    }
   },
   "events": {
     "title": "Akce na farmě",
