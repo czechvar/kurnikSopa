@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { farmVideos } from '@/lib/farm-videos'
 
-const poster = { id: 7, alt: 'Husy na pastvě', url: '/api/media/file/husy.jpg' }
+const poster = { id: 7, alt: 'Husy na pastvě', url: '/api/media/file/husy.jpg', focalX: 30, focalY: 60 }
 
 function video(id: number, overrides: Record<string, unknown> = {}) {
   return {
@@ -23,7 +23,7 @@ describe('farmVideos', () => {
         id: 2,
         src: '/api/videos/file/video-2.mp4',
         posterSrc: '/api/media/file/husy.jpg',
-        posterAlt: 'Husy na pastvě',
+        posterPosition: '30% 60%',
         title: 'Video 2',
         orientation: 'landscape',
       },
@@ -76,7 +76,7 @@ describe('farmVideos', () => {
     expect(farmVideos([video(1, { width: null, height: null })])[0]?.orientation).toBe('landscape')
   })
 
-  it('uses the video title for the poster when the poster has no alt text', () => {
-    expect(farmVideos([video(1, { poster: { ...poster, alt: '' } })])[0]?.posterAlt).toBe('Video 1')
+  it('crops the poster around its centre when no focal point is set', () => {
+    expect(farmVideos([video(1, { poster: { ...poster, focalX: null, focalY: null } })])[0]?.posterPosition).toBe('50% 50%')
   })
 })

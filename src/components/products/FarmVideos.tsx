@@ -27,7 +27,8 @@ export function FarmVideos({ videos, className = '' }: Props) {
       <h2 id={headingId} className="mb-4 font-heading text-2xl text-ink">
         {t('heading')}
       </h2>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      {/* 3 across while the column is full width (sm) and wide (lg); 2 while it is half of a tablet. */}
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
         {videos.map((video) => (
           <li key={video.id}>
             <button
@@ -43,10 +44,12 @@ export function FarmVideos({ videos, className = '' }: Props) {
               <span className="relative block aspect-video overflow-hidden rounded-2xl bg-panel-sage ring-offset-2 ring-offset-ground group-focus-visible:ring-4 group-focus-visible:ring-ink">
                 <Image
                   src={video.posterSrc}
+                  // Decorative: the button's aria-label already names the clip.
                   alt=""
                   fill
-                  sizes="(min-width: 768px) 180px, 50vw"
+                  sizes="(min-width: 1024px) 180px, (min-width: 768px) 170px, (min-width: 640px) 33vw, 50vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  style={{ objectPosition: video.posterPosition }}
                 />
                 <span className="absolute inset-0 flex items-center justify-center bg-ink-deep/10 transition-colors group-hover:bg-ink-deep/25">
                   <PlayIcon />

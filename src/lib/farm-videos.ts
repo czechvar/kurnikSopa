@@ -1,9 +1,12 @@
-import { getMediaUrl } from '@/lib/media'
+import { focalPosition, getMediaUrl, populatedMedia } from '@/lib/media'
 
 /** Most Farm Videos a product page shows; the admin allows no more either. */
 export const MAX_FARM_VIDEOS = 3
 
-type PosterLike = NonNullable<Parameters<typeof getMediaUrl>[0]> & { alt?: string | null }
+type PosterLike = NonNullable<Parameters<typeof getMediaUrl>[0]> & {
+  focalX?: number | null
+  focalY?: number | null
+}
 
 type VideoLike = {
   id: number | string
@@ -20,7 +23,8 @@ export type FarmVideo = {
   id: number | string
   src: string
   posterSrc: string
-  posterAlt: string
+  /** CSS object-position keeping the poster's focal point in the 16:9 crop. */
+  posterPosition: string
   title: string
   orientation: 'portrait' | 'landscape'
 }
@@ -45,7 +49,7 @@ export function farmVideos(
     if (shown.length === MAX_FARM_VIDEOS) break
     if (!value || typeof value !== 'object') continue
     const src = videoUrl(value)
-    const poster = value.poster && typeof value.poster === 'object' ? value.poster : null
+    const poster = populatedMedia(value.poster)
     const posterSrc = getMediaUrl(poster)
     const title = value.title?.trim()
     if (!src || !posterSrc || !title) continue
@@ -53,7 +57,7 @@ export function farmVideos(
       id: value.id,
       src,
       posterSrc,
-      posterAlt: poster?.alt || title,
+      posterPosition: focalPosition(poster),
       title,
       orientation: value.width && value.height && value.height > value.width ? 'portrait' : 'landscape',
     })
